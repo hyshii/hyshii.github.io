@@ -12,8 +12,8 @@
             /* 严格控制全站仅使用 4 个字号 */
             --fs-1: 28px; /* 姓名大标题 */
             --fs-2: 19px; /* 板块标题 */
-            --fs-3: 15px; /* 正文、论文、项目、教学内容 */
-            --fs-4: 13px; /* 导航、邮箱链接、索引标签、页脚 */
+            --fs-3: 15px; /* 正文、论文、会议、项目、教学、会员内容 */
+            --fs-4: 13px; /* 导航、邮箱链接、日期、索引标签、页脚 */
         }
 
         * {
@@ -71,15 +71,17 @@
         nav {
             display: flex;
             flex-wrap: wrap;
-            gap: 20px;
+            gap: 18px;
         }
 
         nav a {
             font-size: var(--fs-4);
+            font-weight: bold;
             color: var(--text);
             text-decoration: none;
             position: relative;
-            padding-bottom: 2px;
+            padding-bottom: 3px;
+            transition: color 0.15s ease;
         }
 
         nav a:hover {
@@ -119,27 +121,50 @@
 
         .bio-content p {
             font-size: var(--fs-3);
-            margin: 0 0 16px 0;
+            margin: 0 0 18px 0;
             text-align: left;
         }
 
-        .contact-links {
+        /* 联系方式与手绘图标行 */
+        .contact-bar {
             display: flex;
             flex-wrap: wrap;
+            align-items: center;
             gap: 16px;
             font-size: var(--fs-4);
         }
 
-        .contact-links a {
+        .email-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
             color: var(--text);
             text-decoration: none;
             border-bottom: 1px dashed var(--blue);
             padding-bottom: 1px;
         }
 
-        .contact-links a:hover {
+        .email-link:hover {
             color: var(--blue);
             border-bottom: 1.5px solid var(--blue);
+        }
+
+        .social-icons {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: transform 0.15s ease;
+        }
+
+        .icon-link:hover {
+            transform: translateY(-2px);
         }
 
         /* 手绘蓝色分割线 */
@@ -161,12 +186,12 @@
             margin: 0 0 18px 0;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 9px;
         }
 
         .title-doodle {
-            width: 18px;
-            height: 18px;
+            width: 24px;
+            height: 24px;
             flex-shrink: 0;
         }
 
@@ -207,12 +232,23 @@
             border-bottom: 1px solid var(--blue);
         }
 
-        /* Funding 板块 */
-        .funding-item {
+        /* 日期 + 内容 统一双栏排版（Conferences, Funding, Teaching, Memberships） */
+        .entry-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .entry-list li {
             display: grid;
-            grid-template-columns: 110px 1fr;
+            grid-template-columns: 135px 1fr;
             gap: 12px;
+            margin-bottom: 11px;
             font-size: var(--fs-3);
+        }
+
+        .entry-list li:last-child {
+            margin-bottom: 0;
         }
 
         .meta-col {
@@ -221,28 +257,9 @@
             padding-top: 2px;
         }
 
-        .funding-meta {
+        .sub-meta {
             font-size: var(--fs-4);
-            margin-top: 3px;
-        }
-
-        /* Teaching 板块 */
-        .teaching-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .teaching-list li {
-            display: grid;
-            grid-template-columns: 130px 1fr;
-            gap: 12px;
-            margin-bottom: 9px;
-            font-size: var(--fs-3);
-        }
-
-        .teaching-list li:last-child {
-            margin-bottom: 0;
+            margin-top: 2px;
         }
 
         .course-code {
@@ -275,8 +292,7 @@
                 width: 210px;
                 margin: 0 auto;
             }
-            .funding-item,
-            .teaching-list li {
+            .entry-list li {
                 grid-template-columns: 1fr;
                 gap: 2px;
                 margin-bottom: 14px;
@@ -298,22 +314,56 @@
             <nav aria-label="Primary Navigation">
                 <a href="#about">About</a>
                 <a href="#publications">Publications</a>
+                <a href="#conferences">Conferences</a>
                 <a href="#funding">Funding</a>
                 <a href="#teaching">Teaching</a>
+                <a href="#memberships">Memberships</a>
             </nav>
         </header>
 
         <!-- 个人简介与手绘插画 -->
         <section class="hero-section" id="about">
             <div class="illustration-wrap">
-                <!-- 把生成的手绘插画重命名为 avatar.png 上传到同一仓库即可 -->
+                <!-- 确保仓库中上传了名为 avatar.png 的手绘插画（如果是 .jpg 请改为 avatar.jpg） -->
                 <img src="avatar.png" alt="Hand-drawn blue ink illustration of Harry Y. Shi waving next to an elephant with palm trees">
             </div>
             <div class="bio-content">
                 <p class="role-line">PhD Candidate in Literary Studies (English), University of Macau</p>
                 <p>Harry Yuanyu Shi is a doctoral researcher at the University of Macau. His research lies at the intersection of cultural studies, affect studies, and performance studies, with a particular focus on stand-up comedy in Asia.</p>
-                <div class="contact-links">
-                    <a href="mailto:harry.shi@connect.um.edu.mo">harry.shi@connect.um.edu.mo</a>
+
+                <!-- 联系方式：手绘信封 + 邮箱，手绘 ORCID 与 ResearchGate 图标超链接 -->
+                <div class="contact-bar">
+                    <a class="email-link" href="mailto:harry.shi@connect.um.edu.mo">
+                        <svg width="19" height="15" viewBox="0 0 24 18" aria-hidden="true">
+                            <path d="M2.5,3.4 C8.5,2.7 15.5,3.2 21.5,3 C22,6.5 21.8,11.5 21.5,14.8 C15.5,15.3 8.5,14.9 2.5,15.1 C2,11.5 2.2,6.8 2.5,3.4 Z" fill="none" stroke="#1B47DF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2.9,3.8 C7.5,7.8 10.5,10 12,10.8 C14,9.8 17.5,7 21.1,3.5" fill="none" stroke="#1B47DF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>harry.shi@connect.um.edu.mo</span>
+                    </a>
+
+                    <div class="social-icons">
+                        <!-- 手绘 ORCID 官方 iD 标志 -->
+                        <a class="icon-link" href="https://orcid.org/0009-0007-6745-6490" target="_blank" rel="noopener" title="ORCID: 0009-0007-6745-6490" aria-label="ORCID Profile">
+                            <svg width="26" height="26" viewBox="0 0 28 28">
+                                <path d="M14,2.6 C20.8,2.2 25.8,7.4 25.5,14.2 C25.2,20.8 20.2,25.8 13.6,25.5 C7,25.2 2.2,20.2 2.5,13.6 C2.8,7.2 7.8,2.8 14.3,2.6" fill="none" stroke="#1B47DF" stroke-width="1.7" stroke-linecap="round"/>
+                                <circle cx="9.2" cy="8.7" r="1.1" fill="#1B47DF"/>
+                                <path d="M9.2,11.6 C9.1,14.2 9.3,16.8 9.2,19.4" fill="none" stroke="#1B47DF" stroke-width="1.8" stroke-linecap="round"/>
+                                <path d="M13.2,8.8 C13.1,12.5 13.3,16 13.2,19.4" fill="none" stroke="#1B47DF" stroke-width="1.8" stroke-linecap="round"/>
+                                <path d="M13.2,9 C16.7,8.7 20.3,10.2 20.3,14.1 C20.3,18 16.7,19.5 13.2,19.3" fill="none" stroke="#1B47DF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+
+                        <!-- 手绘 ResearchGate 官方 RG 标志 -->
+                        <a class="icon-link" href="https://www.researchgate.net/profile/Harry-Shi-5" target="_blank" rel="noopener" title="ResearchGate Profile" aria-label="ResearchGate Profile">
+                            <svg width="26" height="26" viewBox="0 0 28 28">
+                                <path d="M4.8,3.2 C10.5,2.8 17.8,3 23.2,3.4 C24.6,3.5 24.9,5 24.9,9 C25.2,14.5 24.9,19.5 24.6,23.2 C24.5,24.6 23.1,24.9 19.5,24.9 C14,25.2 8.5,24.9 4.8,24.6 C3.4,24.5 3.1,23.1 3.2,19.5 C2.9,14 3.1,8.5 3.4,4.8 C3.5,3.6 4.1,3.3 4.8,3.2 Z" fill="none" stroke="#1B47DF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M7.6,10.2 C7.5,14 7.7,17.8 7.6,21.2" fill="none" stroke="#1B47DF" stroke-width="1.8" stroke-linecap="round"/>
+                                <path d="M7.6,10.3 C10.9,9.9 13.6,10.8 13.5,13.3 C13.4,15.5 10.6,16 7.7,15.9" fill="none" stroke="#1B47DF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M10.8,15.8 C12.2,17.5 13.5,19.5 14.8,21.1" fill="none" stroke="#1B47DF" stroke-width="1.75" stroke-linecap="round"/>
+                                <path d="M21.8,8.5 C20.8,6.8 18,6.8 16.9,8.7 C15.8,10.6 16.6,13.3 19,13.5 C20.9,13.6 22.1,12.4 22.1,10.9 L19.6,10.9" fill="none" stroke="#1B47DF" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -324,12 +374,15 @@
             <path d="M424,10 C428,3 437,3 439,10 C441,16 432,19 428,13" fill="none" stroke="#1B47DF" stroke-width="1.3" stroke-linecap="round"/>
         </svg>
 
-        <!-- 论文发表 -->
+        <!-- 论文发表 Publications（手绘一摞文章图标） -->
         <section id="publications">
             <h2 class="section-title">
                 Publications
-                <svg class="title-doodle" viewBox="0 0 20 20" aria-hidden="true">
-                    <path d="M10,2 L11.8,7.6 L17.5,8 L12.8,11.5 L14.4,17 L10,13.6 L5.6,17 L7.2,11.5 L2.5,8 L8.2,7.6 Z" fill="none" stroke="#1B47DF" stroke-width="1.3" stroke-linejoin="round"/>
+                <svg class="title-doodle" viewBox="0 0 26 24" aria-hidden="true">
+                    <path d="M3.5,8.5 L14.5,4.2 L23,8 L12.2,12.6 Z" fill="none" stroke="#1B47DF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M9.6,8.2 L15.5,6.1 M11.8,9.8 L17.2,7.8" fill="none" stroke="#1B47DF" stroke-width="1.1" stroke-linecap="round"/>
+                    <path d="M3.8,12.3 L12.2,16.2 L22.8,11.9" fill="none" stroke="#1B47DF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M4,16 L12.2,19.8 L22.6,15.5" fill="none" stroke="#1B47DF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
             </h2>
             <ul class="pub-list">
@@ -354,21 +407,33 @@
             <path d="M210,11 C215,6 225,6 230,11 C235,16 245,16 250,11" fill="none" stroke="#1B47DF" stroke-width="1.3" stroke-linecap="round"/>
         </svg>
 
-        <!-- 科研资助 -->
-        <section id="funding">
+        <!-- 学术会议 Conferences（手绘演讲台与麦克风图标） -->
+        <section id="conferences">
             <h2 class="section-title">
-                Funding
-                <svg class="title-doodle" viewBox="0 0 24 18" aria-hidden="true">
-                    <path d="M2,13 C8,10 11,3 15,6 C19,9 14,15 22,11" fill="none" stroke="#1B47DF" stroke-width="1.4" stroke-linecap="round"/>
+                Conferences
+                <svg class="title-doodle" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M14.5,10.3 C15.2,7.4 13.8,5.6 11.8,5.9" fill="none" stroke="#1B47DF" stroke-width="1.4" stroke-linecap="round"/>
+                    <ellipse cx="10.8" cy="5.9" rx="1.6" ry="1.1" fill="none" stroke="#1B47DF" stroke-width="1.4"/>
+                    <path d="M4.8,10.5 L19.2,10.2 L17.6,13.4 L6.4,13.6 Z" fill="none" stroke="#1B47DF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M9.2,13.6 L8.6,20.5 M14.8,13.4 L15.4,20.5 M6,20.7 C10,20.3 14,20.8 18,20.5" fill="none" stroke="#1B47DF" stroke-width="1.5" stroke-linecap="round"/>
                 </svg>
             </h2>
-            <div class="funding-item">
-                <div class="meta-col">2024</div>
-                <div>
-                    <div><em>Stand-up Comedy in East and Southeast Asia</em></div>
-                    <div class="funding-meta">Funder: Universidade de Macau · Grant No.: MYRG-GRG2024-00128-FAH</div>
-                </div>
-            </div>
+            <ul class="entry-list">
+                <li>
+                    <span class="meta-col">July 2026</span>
+                    <div>
+                        <div>CIS–PSi Joint Conference: <em>Archipelagic Flows</em></div>
+                        <div class="sub-meta">Jakarta, Indonesia</div>
+                    </div>
+                </li>
+                <li>
+                    <span class="meta-col">October 2024</span>
+                    <div>
+                        <div>CIS International Conference 2024</div>
+                        <div class="sub-meta">Manila, Philippines</div>
+                    </div>
+                </li>
+            </ul>
         </section>
 
         <!-- 手绘分割线 3 -->
@@ -377,16 +442,47 @@
             <path d="M610,6 L626,9 L616,15 L615,11 L610,6 Z M616,15 L618,11 L626,9" fill="none" stroke="#1B47DF" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
 
-        <!-- 教学助理经历 -->
+        <!-- 科研资助 Funding（手绘钱袋子图标） -->
+        <section id="funding">
+            <h2 class="section-title">
+                Funding
+                <svg class="title-doodle" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8.6,4.2 C10.4,5.3 13.6,5.3 15.4,4.2 L13.9,7.9 L10.1,7.9 Z" fill="none" stroke="#1B47DF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M9.3,8.1 C11.4,8.6 12.8,8.6 14.7,8.1" fill="none" stroke="#1B47DF" stroke-width="1.4" stroke-linecap="round"/>
+                    <path d="M10.1,8.3 C5.8,10.6 4.7,15.6 6.8,19.1 C8.5,21.5 15.5,21.5 17.2,19.1 C19.3,15.6 18.2,10.6 13.9,8.3" fill="none" stroke="#1B47DF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M13.4,12.3 C12.2,11.7 10.6,12.1 10.7,13.3 C10.8,14.5 13.5,14.6 13.5,16 C13.5,17.2 11.7,17.6 10.4,17 M12,11 L12,18.2" fill="none" stroke="#1B47DF" stroke-width="1.35" stroke-linecap="round"/>
+                </svg>
+            </h2>
+            <ul class="entry-list">
+                <li>
+                    <span class="meta-col">2024</span>
+                    <div>
+                        <div><em>Stand-up Comedy in East and Southeast Asia</em></div>
+                        <div class="sub-meta">Funder: Universidade de Macau · Grant No.: MYRG-GRG2024-00128-FAH</div>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- 手绘分割线 4 -->
+        <svg class="divider" viewBox="0 0 800 22" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M4,11 C150,7 310,15 470,10 C610,6 700,13 796,9" fill="none" stroke="#1B47DF" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M312,11 C315,5 323,5 325,11 C327,16 319,18 315,13" fill="none" stroke="#1B47DF" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+
+        <!-- 教学助理经历 Teaching（手绘翻开的书本图标） -->
         <section id="teaching">
             <h2 class="section-title">
                 Teaching
-                <svg class="title-doodle" viewBox="0 0 20 20" aria-hidden="true">
-                    <circle cx="10" cy="10" r="5.5" fill="none" stroke="#1B47DF" stroke-width="1.4" stroke-dasharray="28 4"/>
+                <svg class="title-doodle" viewBox="0 0 26 24" aria-hidden="true">
+                    <path d="M13,7.2 C10,5.7 6.2,5.8 3.4,7.1 L3.8,18.2 C6.6,16.9 10,16.9 13,18.5" fill="none" stroke="#1B47DF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M13,7.2 C16,5.7 19.8,5.8 22.6,7.1 L22.2,18.2 C19.4,16.9 16,16.9 13,18.5" fill="none" stroke="#1B47DF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M13,7.2 L13,18.5" fill="none" stroke="#1B47DF" stroke-width="1.4" stroke-linecap="round"/>
+                    <path d="M6.2,10.5 C7.8,10.1 9.4,10.2 10.8,10.7 M6.2,13.6 C7.8,13.2 9.4,13.3 10.8,13.8 M15.2,10.7 C16.6,10.2 18.2,10.1 19.8,10.5 M15.2,13.8 C16.6,13.3 18.2,13.2 19.8,13.6" fill="none" stroke="#1B47DF" stroke-width="1.15" stroke-linecap="round"/>
                 </svg>
             </h2>
             <p style="margin: 0 0 12px 0; font-style: italic;">Teaching Assistant, University of Macau</p>
-            <ul class="teaching-list">
+            <ul class="entry-list">
                 <li><span class="meta-col">08/2026–12/2026</span><span><span class="course-code">GELH2001</span> Sex and the Arts</span></li>
                 <li><span class="meta-col">08/2026–12/2026</span><span><span class="course-code">HONR2004</span> Developing Leadership</span></li>
                 <li><span class="meta-col">08/2025–12/2025</span><span><span class="course-code">ENGL3035</span> World Literatures in English</span></li>
@@ -396,6 +492,34 @@
                 <li><span class="meta-col">01/2024–05/2024</span><span><span class="course-code">ENGL3029</span> Introduction to Literary Criticism</span></li>
                 <li><span class="meta-col">01/2024–05/2024</span><span><span class="course-code">HONR2004</span> Developing Leadership</span></li>
                 <li><span class="meta-col">08/2023–12/2023</span><span><span class="course-code">GELH2001</span> Sex and the Arts</span></li>
+            </ul>
+        </section>
+
+        <!-- 手绘分割线 5 -->
+        <svg class="divider" viewBox="0 0 800 22" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M4,11 C210,14 410,8 610,12 C690,14 745,9 796,11" fill="none" stroke="#1B47DF" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M490,10 C495,5 504,5 509,10 C514,15 523,15 528,10" fill="none" stroke="#1B47DF" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+
+        <!-- 学术会员 Professional Memberships（手绘丝带徽章图标） -->
+        <section id="memberships">
+            <h2 class="section-title">
+                Professional Memberships
+                <svg class="title-doodle" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12,3.4 C16.2,3.2 18.8,6.4 18.5,10.1 C18.2,13.7 15.2,16.1 11.8,15.9 C8,15.7 5.5,12.9 5.7,9.4 C5.9,5.9 8.6,3.6 12,3.4" fill="none" stroke="#1B47DF" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M12,6.8 C13.8,6.7 15,8 14.9,9.8 C14.8,11.5 13.4,12.7 11.8,12.6 C10,12.5 9,11.2 9.1,9.5 C9.2,7.9 10.4,6.9 12,6.8" fill="none" stroke="#1B47DF" stroke-width="1.2" stroke-linecap="round"/>
+                    <path d="M8.8,15.2 L7.4,21.2 L10.4,19.4 L11.5,21.2 M15.2,15.2 L16.6,21.2 L13.6,19.4 L12.5,21.2" fill="none" stroke="#1B47DF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </h2>
+            <ul class="entry-list">
+                <li>
+                    <span class="meta-col">2025–Present</span>
+                    <span>Member, Performance Studies international (PSi)</span>
+                </li>
+                <li>
+                    <span class="meta-col">2024–Present</span>
+                    <span>Member, Critical Island Studies Consortium</span>
+                </li>
             </ul>
         </section>
 
