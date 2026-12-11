@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Y. Chen - Academic Homepage</title>
+    <style>
+        /* 基础样式与严格的 Times New Roman */
+        body {
+            font-family: "Times New Roman", Times, Georgia, serif;
+            background-color: #ffffff;
+            color: #111111;
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        /* 严格控制 4 个字号 (Size Hierarchy) */
+        h1, .site-title { font-size: 28px; font-weight: normal; margin: 0; } /* Size 1: 站名/大标题 */
+        h2, .section-title { font-size: 19px; font-weight: bold; margin: 0 0 15px 0; } /* Size 2: 板块标题 */
+        body, p, li, .pub-title { font-size: 14px; margin: 0 0 12px 0; } /* Size 3: 正文/论文标题 */
+        .meta-text, .nav-links a, .contact-links, footer, .pub-authors, .pub-venue, .pub-links { font-size: 11.5px; } /* Size 4: 元数据/小字/链接 */
+
+        /* 导航栏与页头 */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 45px;
+            position: relative;
+        }
+        .logo-area {
+            position: relative;
+            display: inline-block;
+        }
+        .hand-underline {
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 105%;
+            height: 12px;
+        }
+        nav a {
+            color: #111111;
+            text-decoration: none;
+            margin-left: 20px;
+            position: relative;
+            padding-bottom: 2px;
+        }
+        nav a:hover {
+            color: #1B47DF;
+        }
+
+        /* 个人介绍区域 */
+        .hero-section {
+            display: flex;
+            gap: 35px;
+            align-items: flex-start;
+            margin-bottom: 35px;
+        }
+        .avatar-container {
+            flex-shrink: 0;
+            width: 110px;
+            height: 125px;
+        }
+        .bio-content {
+            flex-grow: 1;
+        }
+        .greeting {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            font-style: italic;
+            margin-bottom: 12px;
+            color: #333333;
+        }
+        .contact-links {
+            margin-top: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .contact-links a {
+            color: #111111;
+            text-decoration: none;
+            border-bottom: 1px dashed #1B47DF;
+        }
+        .contact-links a:hover {
+            color: #1B47DF;
+            border-bottom: 1px solid #1B47DF;
+        }
+
+        /* 手绘分割线 */
+        .divider {
+            width: 100%;
+            height: 25px;
+            margin: 30px 0;
+            display: block;
+        }
+
+        /* 内容板块 */
+        section {
+            margin-bottom: 35px;
+        }
+        ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 0;
+        }
+        ul li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+        }
+        ul li::before {
+            content: "•";
+            color: #1B47DF;
+            position: absolute;
+            left: 5px;
+            font-weight: bold;
+        }
+        .star-item::before {
+            content: "★";
+            font-size: 10px;
+            color: #1B47DF;
+            position: absolute;
+            left: 2px;
+            top: 2px;
+        }
+
+        /* 论文列表 */
+        .pub-item {
+            margin-bottom: 18px;
+            padding-left: 15px;
+            position: relative;
+        }
+        .pub-num {
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        .pub-title {
+            font-weight: bold;
+            margin-bottom: 2px;
+        }
+        .pub-authors {
+            color: #222222;
+            margin-bottom: 1px;
+        }
+        .pub-venue {
+            color: #444444;
+            font-style: italic;
+            margin-bottom: 4px;
+        }
+        .pub-links a {
+            color: #1B47DF;
+            text-decoration: none;
+            margin-right: 10px;
+            display: inline-block;
+            border: 1px solid rgba(27, 71, 223, 0.3);
+            border-radius: 3px;
+            padding: 1px 5px;
+        }
+        .pub-links a:hover {
+            background-color: rgba(27, 71, 223, 0.05);
+            border-color: #1B47DF;
+        }
+
+        /* 页脚 */
+        footer {
+            margin-top: 50px;
+            color: #666666;
+            text-align: left;
+        }
+
+        /* 响应式适配：手机端自动排版 */
+        @media (max-width: 600px) {
+            body { padding: 25px 15px; }
+            header { flex-direction: column; align-items: flex-start; gap: 15px; }
+            nav { margin-left: -20px; }
+            .hero-section { flex-direction: column; gap: 15px; }
+            .avatar-container { width: 90px; height: 105px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 页头 Header -->
+        <header>
+            <div class="logo-area">
+                <h1 class="site-title">Alex Y. Chen</h1>
+                <!-- 手绘蓝墨水下划线与小星星 -->
+                <svg class="hand-underline" viewBox="0 0 200 12" preserveAspectRatio="none">
+                    <path d="M2,6 C30,4 65,8 110,5 C145,3 180,7 198,4 C150,8 90,6 40,8 C15,9 5,7 2,6" fill="none" stroke="#1B47DF" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M192,1 L194,5 L198,3 L194,6 L195,11 L192,7 L188,9 L191,5 L187,3 L191,3 Z" fill="none" stroke="#1B47DF" stroke-width="1.2"/>
+                </svg>
+            </div>
+            <nav>
+                <a href="#about">About</a>
+                <a href="#research">Research</a>
+                <a href="#publications">Publications</a>
+                <a href="#teaching">Teaching</a>
+                <a href="#cv">CV</a>
+            </nav>
+        </header>
+
+        <!-- 个人介绍 Hero Section -->
+        <div class="hero-section" id="about">
+            <div class="avatar-container">
+                <!-- 手绘简笔头像 (矢量手绘风格) -->
+                <svg viewBox="0 0 100 115" width="100%" height="100%">
+                    <path d="M48,15 C44,12 36,15 32,20 C28,24 25,32 26,38 C26,45 31,50 35,52 M45,15 C52,11 60,13 65,18 C70,23 72,32 70,40 C68,48 62,54 55,56" fill="none" stroke="#1B47DF" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M35,28 C30,22 36,12 45,11 C52,10 58,16 63,14 C68,13 72,18 73,25 M32,32 C28,30 26,22 29,18 M68,34 C72,30 75,25 73,20" fill="none" stroke="#1B47DF" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M38,42 C35,42 34,48 37,50 C40,51 43,46 41,43 Z M57,42 C54,42 53,48 56,50 C59,51 62,46 60,43 Z" fill="none" stroke="#1B47DF" stroke-width="1.5"/>
+                    <path d="M43,45 C46,45 49,45 52,45" fill="none" stroke="#1B47DF" stroke-width="1.5"/>
+                    <path d="M49,46 L47,53 L51,53" fill="none" stroke="#1B47DF" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M44,61 C46,64 51,64 53,61" fill="none" stroke="#1B47DF" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M30,51 C28,54 29,58 31,58 C33,56 32,52 30,51 M66,51 C68,54 67,58 65,58 C63,56 64,52 66,51" fill="none" stroke="#1B47DF" stroke-width="1.2"/>
+                    <path d="M35,58 C32,68 34,75 42,78 C48,80 54,80 59,77 C65,74 66,66 64,58" fill="none" stroke="#1B47DF" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M39,78 L34,105 C34,107 40,107 45,107 L45,95" fill="none" stroke="#1B47DF" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M59,77 L64,105 C65,107 60,107 55,107 L55,95" fill="none" stroke="#1B47DF" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M45,92 L55,92 M38,82 C42,85 52,85 58,82" fill="none" stroke="#1B47DF" stroke-width="1.2"/>
+                </svg>
+            </div>
+            <div class="bio-content">
+                <div class="greeting">
+                    <h2 style="font-size: 21px; font-weight: normal; margin: 0;">Hi, I'm Alex Chen.</h2>
+                    <!-- 蓝色手绘小卷曲 -->
+                    <svg width="24" height="20" viewBox="0 0 24 20" style="display: inline-block;">
+                        <path d="M2,14 C8,10 12,2 16,5 C20,8 14,16 22,12" fill="none" stroke="#1B47DF" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="subtitle">PhD Candidate in Computer Science — Stanford University</div>
+                <p>I am a doctoral student in the Computer Science Department at Stanford University, advised by Prof. Sarah Lin. My research lies at the intersection of Human-Computer Interaction and Machine Learning, focusing on interactive explanation tools, human-AI alignment, and collaborative AI interfaces. Previously, I earned my B.S. from Tsinghua University.</p>
+                
+                <div class="contact-links">
+                    <a href="mailto:alexchen@stanford.edu">alexchen@stanford.edu</a>
+                    <a href="#scholar">[Google Scholar]</a>
+                    <a href="#github">[GitHub]</a>
+                    <a href="cv.pdf" target="_blank">[Curriculum Vitae (PDF)]</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 分割线 1 -->
+        <svg class="divider" viewBox="0 0 800 20" preserveAspectRatio="none">
+            <path d="M5,10 C150,7 280,12 410,9 C530,6 640,11 795,8 C600,10 400,7 200,11 C80,12 25,9 5,10" fill="none" stroke="#1B47DF" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- 手绘小星星饰件 -->
+            <path d="M405,2 L407,7 L412,5 L408,8 L409,13 L405,9 L401,11 L404,7 L400,4 L404,4 Z" fill="none" stroke="#1B47DF" stroke-width="1"/>
+        </svg>
+
+        <!-- 研究兴趣 Research Interests -->
+        <section id="research">
+            <h2 class="section-title">Research Interests</h2>
+            <ul>
+                <li class="star-item">Human-Computer Interaction (HCI) — interactive AI explanations and trust</li>
+                <li class="star-item">Human-AI Collaboration — mixed-initiative design & alignment</li>
+                <li class="star-item">Machine Learning Transparency — interpretability tools for complex models</li>
+            </ul>
+        </section>
+
+        <!-- 分割线 2 -->
+        <svg class="divider" viewBox="0 0 800 20" preserveAspectRatio="none">
+            <path d="M5,10 C180,8 350,11 460,7 C550,4 660,12 795,9 M455,7 C458,2 465,2 468,7 C470,12 462,15 458,11" fill="none" stroke="#1B47DF" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+
+        <!-- 代表作 Selected Publications -->
+        <section id="publications">
+            <h2 class="section-title">Selected Publications</h2>
+            
+            <div class="pub-item">
+                <span class="pub-num">1.</span>
+                <div class="pub-title">Designing Interactive Explanations for Large Language Models</div>
+                <div class="pub-authors">Alex Y. Chen, David Wu, Sarah Lin.</div>
+                <div class="pub-venue">ACM CHI 2024.</div>
+                <div class="pub-links">
+                    <a href="#">[Paper PDF]</a>
+                    <a href="#">[Code]</a>
+                    <a href="#">[Video]</a>
+                </div>
+            </div>
+
+            <div class="pub-item">
+                <span class="pub-num">2.</span>
+                <div class="pub-title">Towards Transparent Human-AI Collaborative Interfaces</div>
+                <div class="pub-authors">Alex Y. Chen, Sarah Lin.</div>
+                <div class="pub-venue">ACM UIST 2023.</div>
+                <div class="pub-links">
+                    <a href="#">[Paper PDF]</a>
+                    <a href="#">[Talk]</a>
+                </div>
+            </div>
+
+            <div class="pub-item">
+                <span class="pub-num">3.</span>
+                <div class="pub-title">Evaluating Explanatory Interactivity in Machine Learning Systems</div>
+                <div class="pub-authors">Alex Y. Chen, Sarah Lin.</div>
+                <div class="pub-venue">IEEE VIS 2022.</div>
+                <div class="pub-links">
+                    <a href="#">[Paper PDF]</a>
+                    <a href="#">[Poster]</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 分割线 3 -->
+        <svg class="divider" viewBox="0 0 800 20" preserveAspectRatio="none">
+            <path d="M5,10 C120,8 300,12 450,10 C580,8 680,12 795,9" fill="none" stroke="#1B47DF" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- 手绘小纸飞机饰件 -->
+            <path d="M460,5 L475,8 L466,13 L465,10 L460,5 Z M466,13 L468,10 L475,8" fill="none" stroke="#1B47DF" stroke-width="1" stroke-linecap="round"/>
+        </svg>
+
+        <!-- 教学与服务 Teaching & Service -->
+        <section id="teaching">
+            <h2 class="section-title">Teaching & Service</h2>
+            <ul>
+                <li>Teaching Assistant: CS 247 Human-Computer Interaction Design (Stanford, Fall 2024)</li>
+                <li>Reviewer: ACM CHI (2023, 2024), ACM UIST (2023, 2024), IEEE VIS (2023)</li>
+            </ul>
+        </section>
+
+        <!-- 底部手绘线与版权 -->
+        <svg class="divider" style="height: 12px; margin: 30px 0 15px 0;" viewBox="0 0 800 10" preserveAspectRatio="none">
+            <path d="M5,5 C250,3 520,7 795,4" fill="none" stroke="#1B47DF" stroke-width="1" stroke-linecap="round"/>
+        </svg>
+
+        <footer>
+            © 2026 Alex Y. Chen. Hand-drawn academic theme. Last updated: Dec 2026.
+        </footer>
+    </div>
+</body>
+</html>
